@@ -62,6 +62,7 @@ app:
       api-key: ${APP_AI_NVIDIA_API_KEY}
       base-url: https://integrate.api.nvidia.com/v1
       embedding-model: nvidia/nemotron-3.5-embed-1b
+      embedding-dimensions: 1536
       chat-model: nvidia/nemotron-3.5-lightning-30b-a3b
       chat-max-tokens: 2048
       connect-timeout-seconds: 10
@@ -72,7 +73,7 @@ app:
     qdrant:
       url: ${APP_VECTOR_QDRANT_URL}
       api-key: ${APP_VECTOR_QDRANT_API_KEY}
-      collection-name: document_chunks
+      collection-name: "${APP_VECTOR_QDRANT_COLLECTION_NAME:document_chunks}"
       timeout-seconds: 30
       orphan-sweep:
         enabled: true

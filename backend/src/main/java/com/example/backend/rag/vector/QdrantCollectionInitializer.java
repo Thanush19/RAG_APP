@@ -15,9 +15,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class QdrantCollectionInitializer {
 
-    private static final int VECTOR_SIZE = 2048;
-
     private final QdrantClient qdrantClient;
+
+    @Value("${app.ai.nvidia.embedding-dimensions:1536}")
+    private int vectorSize;
 
     @Value("${app.vector.qdrant.collection-name}")
     private String collectionName;
@@ -38,7 +39,7 @@ public class QdrantCollectionInitializer {
                     .createCollectionAsync(
                             collectionName,
                             VectorParams.newBuilder()
-                                    .setSize(VECTOR_SIZE)
+                                    .setSize(vectorSize)
                                     .setDistance(Distance.Cosine)
                                     .build()
                     )

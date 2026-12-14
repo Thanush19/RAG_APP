@@ -30,6 +30,9 @@ public class NvidiaEmbeddingService implements EmbeddingService {
     @Value("${app.ai.nvidia.embedding-model}")
     private String embeddingModel;
 
+    @Value("${app.ai.nvidia.embedding-dimensions:1536}")
+    private int embeddingDimensions;
+
     @Override
     public float[] embedPassage(String text) {
         return generateEmbedding(text, "passage");
@@ -57,6 +60,7 @@ public class NvidiaEmbeddingService implements EmbeddingService {
         requestBody.put("input_type", inputType);
         requestBody.put("encoding_format", "float");
         requestBody.put("embedding_type", "float");
+        requestBody.put("dimensions", embeddingDimensions);
         requestBody.put("truncate", "END");
 
         RestClient restClient = restClientBuilder

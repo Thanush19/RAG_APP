@@ -25,6 +25,6 @@ class NvidiaEmbeddingServiceTest {
                 embeddingService.embedPassage(text);
 
         assertThat(embedding).isNotNull();
-        assertThat(embedding).hasSize(2048);
+        assertThat(embedding).hasSize(1536);
     }
 }
