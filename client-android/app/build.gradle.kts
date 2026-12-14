@@ -50,7 +50,6 @@ android {
 
     flavorDimensions += "environment"
 
-    // API base URL configuration.
     val devBaseUrl = providers.gradleProperty("rag.devBaseUrl")
         .getOrElse("http://127.0.0.1:8080/")
 

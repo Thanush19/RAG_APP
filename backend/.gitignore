@@ -35,3 +35,8 @@ out/
 
 ### VS Code ###
 .vscode/
+
+# Local secrets (Spring Boot imports this file from the backend working directory)
+/secrets.properties
+/.env
+
